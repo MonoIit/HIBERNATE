@@ -17,7 +17,7 @@ public class PersonsRepository {
     @Transactional
     public List<Person> getPersonsByCity(String city) {
         List<Person> list = em
-                .createQuery("SELECT p FROM Persons p", Person.class)
+                .createQuery("SELECT p FROM Person p", Person.class)
                 .getResultList();
 
         return list.stream()
