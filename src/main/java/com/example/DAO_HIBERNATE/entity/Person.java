@@ -23,4 +23,12 @@ public class Person {
     @Column(name = "city_of_living")
     private String cityOfLiving;
 
+    public String getName() { return id.getName(); }
+    public void setName(String name) { id.setName(name); }
+
+    public String getSurname() { return id.getSurname(); }
+    public void setSurname(String surname) { id.setSurname(surname); }
+
+    public Integer getAge() { return id.getAge(); }
+    public void setAge(Integer age) { id.setAge(age); }
 }

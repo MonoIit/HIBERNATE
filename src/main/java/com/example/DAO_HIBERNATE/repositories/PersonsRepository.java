@@ -1,27 +1,19 @@
 package com.example.DAO_HIBERNATE.repositories;
 
 import com.example.DAO_HIBERNATE.entity.Person;
-import jakarta.persistence.EntityManager;
-import jakarta.persistence.PersistenceContext;
+import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
-import org.springframework.transaction.annotation.Transactional;
+
 
 import java.util.List;
+import java.util.Optional;
 
 @Repository
-public class PersonsRepository {
+public interface PersonsRepository extends JpaRepository<Person, Long> {
 
-    @PersistenceContext
-    private EntityManager em;
+    List<Person> findByCityOfLiving(String city);
 
-    @Transactional
-    public List<Person> getPersonsByCity(String city) {
-        List<Person> list = em
-                .createQuery("SELECT p FROM Person p", Person.class)
-                .getResultList();
+    List<Person> findByIdAgeLessThanOrderByIdAgeAsc(int age);
 
-        return list.stream()
-                .filter(p -> city.equals(p.getCityOfLiving()))
-                .toList();
-    }
+    Optional<Person> findByIdNameAndIdSurname(String name, String surname);
 }
